@@ -85,6 +85,9 @@ init_nvim() {
   rm -rf "$nvim_config/lua/plugins"
   create_link "$plugins_src" "$nvim_config/lua/plugins"
 
+  # which-key 兼容层：放在 lua/ 根目录，让 require('which-key') 在禁用插件时不报错
+  create_link "$SCRIPT_DIR/nvim/lua/which-key.lua" "$nvim_config/lua/which-key.lua"
+
   # lazyvim.json 记录启用的 LazyVim extras，存在时一并链接
   if [ -f "$SCRIPT_DIR/nvim/lazyvim.json" ]; then
     create_link "$SCRIPT_DIR/nvim/lazyvim.json" "$nvim_config/lazyvim.json"
@@ -263,6 +266,10 @@ main() {
     echo ""
     # 提醒用户 source，让 OH_MY_CONFIG 在当前 shell 中立即生效
     log_info "Run 'source ~/.zshrc' to load OH_MY_CONFIG into the current shell"
+    echo ""
+    log_info "手动配置项提醒："
+    log_info "  ~/.zshrc.local 中设置 Java LSP 的 JDK 路径（jdtls 要求 JDK 21+）："
+    log_info "    export JDTLS_JDK_HOME=/path/to/jdk21+"
   fi
 }
 

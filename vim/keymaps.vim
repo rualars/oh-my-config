@@ -13,10 +13,10 @@ nnoremap L g$
 nnoremap * *Nzz
 
 " Window navigation
-nnoremap <Leader>wl <C-w>l
-nnoremap <Leader>wk <C-w>k
-nnoremap <Leader>wj <C-w>j
-nnoremap <Leader>wh <C-w>h
+nnoremap <C-l> <C-w>l
+nnoremap <C-k> <C-w>k
+nnoremap <C-j> <C-w>j
+nnoremap <C-h> <C-w>h
 
 " Buffer
 nnoremap <leader>bn :bnext<CR>

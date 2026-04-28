@@ -38,6 +38,7 @@ source ~/.zshrc
 ```
 
 初始化做的事：
+
 - **vim**：`~/.vimrc` 软链接到仓库；生成 `~/.ideavimrc` 包装文件
 - **nvim**：克隆 LazyVim starter（如不存在），逐文件软链接 `lua/config/` 和整体软链接 `lua/plugins/`
 - **zsh**：生成 `~/.zshrc` 包装文件（含 `OH_MY_CONFIG` 路径），创建空的 `~/.zshrc.local`
@@ -45,7 +46,7 @@ source ~/.zshrc
 
 ## 目录结构
 
-```
+```text
 oh-my-config/
 ├── install.sh              # 安装工具
 ├── init.sh                 # 初始化配置
@@ -106,5 +107,6 @@ source ~/.zshrc
 
 ## 注意事项
 
-- nvim 需要 Java 开发时，在对应平台文件 `nvim/lua/config/platform/<os>.lua` 中设置 `vim.g.java_jdk_home`，jdtls 要求 JDK 21+
+- nvim 需要 Java 开发时，在对应平台文件 `nvim/lua/config/platform/<os>.lua` 中设置 `vim.g.java_jdk_home`，
+jdtls 要求 JDK 21+
 - zsh 插件（zsh-syntax-highlighting、zsh-autosuggestions）需要手动安装或通过 ohmyzsh 插件管理

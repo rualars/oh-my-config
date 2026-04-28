@@ -3,4 +3,6 @@
 alias zc="vim ~/.zshrc"
 alias zs="source ~/.zshrc"
 alias zcl="vim ~/.zshrc.local"
+alias ve="source .venv/bin/activate"
+alias dve="deactivate"
 

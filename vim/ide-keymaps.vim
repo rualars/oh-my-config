@@ -28,12 +28,12 @@ nnoremap <Leader>=  :action ReformatCode<CR>
 vnoremap <Leader>=  :action ReformatCode<CR>
 
 " ── Tabs ──────────────────────────────────────────────────────────────────────
-nnoremap <Right>    :action NextTab<CR>
-nnoremap <Left>     :action PreviousTab<CR>
-nnoremap <Leader>wc :action CloseEditor<CR>
-nnoremap <Leader>wo :action CloseAllEditorsButActive<CR>
-nnoremap <Leader>wr :action ReopenClosedTab<CR>
-nnoremap <Leader>wa :action CloseAllEditors<CR>
+nnoremap ]b    :action NextTab<CR>
+nnoremap [b     :action PreviousTab<CR>
+nnoremap <Leader>bd :action CloseEditor<CR>
+nnoremap <Leader>bo :action CloseAllEditorsButActive<CR>
+nnoremap <Leader>bl :action CloseAllToTheRight<CR>
+nnoremap <Leader>bh :action CloseAllToTheLeft<CR>
 
 " ── Tool windows ──────────────────────────────────────────────────────────────
 nnoremap <C-`>     :action ActivateTerminalToolWindow<CR>

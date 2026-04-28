@@ -1,6 +1,7 @@
 -- Java LSP 配置
 -- nvim-jdtls 文档: https://github.com/mfussenegger/nvim-jdtls
--- JDK 路径在 lua/config/platform/*.lua 中配置（vim.g.java_jdk_home）
+-- JDK 路径通过环境变量配置，在 ~/.zshrc.local 中设置：
+--   export JDTLS_JDK_HOME=/path/to/jdk21+
 return {
   "mfussenegger/nvim-jdtls",
   opts = function(_, opts)
@@ -11,8 +12,9 @@ return {
       vim.list_extend(cmd, { "--java-executable", jdk_home .. "/bin/java" })
     else
       vim.notify(
-        "[java.lua] vim.g.java_jdk_home 未配置，jdtls 将使用系统默认 java\n"
-          .. "请在 nvim/lua/config/platform/<os>.lua 中设置 vim.g.java_jdk_home",
+        "[java.lua] JDTLS_JDK_HOME 未设置，jdtls 将使用系统默认 java\n"
+          .. "如需指定 JDK，在 ~/.zshrc.local 中添加：\n"
+          .. "  export JDTLS_JDK_HOME=/path/to/jdk21+",
         vim.log.levels.WARN
       )
     end

@@ -1,5 +1,8 @@
 return {
 	"folke/snacks.nvim",
+	keys = {
+		{ "<C-`>", function() Snacks.terminal.toggle() end, desc = "Toggle Terminal", mode = { "n", "t" } },
+	},
 	opts = {
 		dashboard = {
 			preset = {
@@ -13,6 +16,8 @@ return {
 		picker = {
 			sources = {
 				explorer = {
+					hidden = true,
+					ignored = true,
 					win = {
 						list = {
 							keys = {
