@@ -6,6 +6,8 @@
 if empty($OH_MY_CONFIG)
   let $OH_MY_CONFIG = fnamemodify(resolve(expand('<sfile>:p')), ':h:h')
 endif
+if &verbose > 0 | echom "[debug] OH_MY_CONFIG=" . $OH_MY_CONFIG | endif
+let @" = "[debug] OH_MY_CONFIG=" . $OH_MY_CONFIG
 
 " ── Compatibility ─────────────────────────────────────────────────────────────
 set nocompatible
@@ -75,13 +77,19 @@ set showmatch
 set matchtime=10
 
 " ── Platform-specific ────────────────────────────────────────────────────────
-let s:os = substitute(system('uname -s'), '\n', '', '')
-if s:os ==# 'Darwin'
-  source $OH_MY_CONFIG/vim/platform/macos.vim
-elseif filereadable('/proc/version') && system('grep -qi microsoft /proc/version; echo $?') ==# "0\n"
-  source $OH_MY_CONFIG/vim/platform/wsl2.vim
-else
-  source $OH_MY_CONFIG/vim/platform/linux.vim
+" 在 IdeaVim 中平台文件已由 .ideavimrc 直接 source，跳过避免重复加载
+if !has('ide')
+  let s:os = substitute(system('uname -s'), '\n', '', '')
+  if s:os ==# 'Darwin'
+    source $OH_MY_CONFIG/vim/platform/macos.vim
+    if &verbose > 0 | echom "[debug] loaded platform/macos.vim" | endif
+  elseif filereadable('/proc/version') && system('grep -qi microsoft /proc/version; echo $?') ==# "0\n"
+    source $OH_MY_CONFIG/vim/platform/wsl2.vim
+    if &verbose > 0 | echom "[debug] loaded platform/wsl2.vim" | endif
+  else
+    source $OH_MY_CONFIG/vim/platform/linux.vim
+    if &verbose > 0 | echom "[debug] loaded platform/linux.vim" | endif
+  endif
 endif
 
 source $OH_MY_CONFIG/vim/keymaps.vim
